@@ -1,0 +1,25 @@
+{
+  "name": "vilar-novo-fc",
+  "version": "1.0.0",
+  "description": "Site de cadastro + VN-Soccer Bot do Projeto Vilar Novo FC - Belford Roxo",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "vilar-novo",
+    "futebol",
+    "belford-roxo",
+    "projeto-social"
+  ],
+  "author": "Matheus - Vilar Novo FC",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

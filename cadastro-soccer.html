@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vilar Novo FC - Cadastro</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI', Arial, sans-serif}
+  body{background:#eef2ee;color:#1a1a1a}
+  @keyframes subir{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes pulsar{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+  @keyframes brilho{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  @keyframes confete{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(400px) rotate(720deg);opacity:0}}
+  .topo{background:linear-gradient(135deg,#0a3d1a,#0f6b2d,#0a3d1a);background-size:200% 200%;animation:brilho 6s ease infinite;color:#fff;padding:26px 20px 20px;text-align:center;border-bottom:5px solid #ffcc00}
+  .escudo{width:82px;height:82px;background:linear-gradient(145deg,#ffe066,#ffcc00);border:3px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:38px;margin:0 auto 10px;box-shadow:0 8px 20px rgba(0,0,0,.35);animation:pulsar 2.5s infinite}
+  .topo h1{font-size:27px;letter-spacing:1px}
+  .topo h1 span{color:#ffcc00}
+  .topo p{font-size:13px;color:#d8e8d8;margin-top:4px}
+  .badge{display:inline-block;margin-top:11px;background:#ffcc00;color:#0a3d1a;font-weight:900;font-size:12px;padding:7px 14px;border-radius:20px}
+  .container{max-width:440px;margin:0 auto;padding:16px}
+  .progresso{background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 2px 10px rgba(0,0,0,.07);margin-bottom:14px;animation:subir .5s ease}
+  .progresso-top{display:flex;justify-content:space-between;font-size:12px;font-weight:bold;color:#555;margin-bottom:8px}
+  .barra{height:8px;background:#eee;border-radius:10px;overflow:hidden}
+  .barra-fill{height:100%;width:0%;background:linear-gradient(90deg,#0a3d1a,#ffcc00);border-radius:10px;transition:width .6s ease}
+  .tipo{display:flex;background:#fff;border-radius:14px;padding:5px;box-shadow:0 2px 10px rgba(0,0,0,.07);margin-bottom:14px}
+  .tipo button{flex:1;padding:12px;border:none;background:transparent;border-radius:10px;font-weight:800;font-size:13px;cursor:pointer;color:#666;transition:all .3s}
+  .tipo button.ativo{background:#0a3d1a;color:#fff;transform:scale(1.02)}
+  .card{background:#fff;border-radius:16px;padding:20px;margin-bottom:14px;box-shadow:0 3px 12px rgba(0,0,0,.06);animation:subir .6s ease}
+  .card h2{font-size:16px;color:#0a3d1a;display:flex;align-items:center;gap:10px}
+  .card h2 .num{background:#ffcc00;color:#0a3d1a;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900}
+  .card p.desc{font-size:12px;color:#888;margin:6px 0 14px 38px}
+  label{display:block;margin-top:14px;font-size:13px;font-weight:700;color:#333}
+  input{width:100%;padding:13px;margin-top:6px;border:1.8px solid #e5e5e5;border-radius:11px;font-size:14px;background:#fafafa;outline:none;transition:all .3s}
+  input:focus{border-color:#0a3d1a;background:#fff;box-shadow:0 0 0 3px rgba(10,61,26,.12)}
+  .opcoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .opcoes button{flex:1;min-width:62px;padding:12px;border-radius:11px;border:1.8px solid #e5e5e5;background:#fafafa;color:#333;font-weight:800;cursor:pointer;transition:all .25s}
+  .opcoes button:active{transform:scale(.94)}
+  .opcoes button.ativo{background:#0a3d1a;color:#fff;border-color:#0a3d1a;transform:scale(1.05)}
+  .opcoes.tam button.ativo{background:#ffcc00;color:#0a3d1a;border-color:#ffcc00}
+  .btn-duvida{width:100%;margin-top:10px;padding:11px;background:#fff7d6;color:#5a4a00;border:1.5px dashed #e6b800;border-radius:11px;cursor:pointer;font-weight:700;font-size:12px}
+  .btn-enviar{width:100%;padding:17px;background:linear-gradient(135deg,#0a3d1a,#157a32);color:#fff;font-weight:900;font-size:16px;border:none;border-radius:13px;cursor:pointer;box-shadow:0 6px 18px rgba(10,61,26,.35)}
+  .btn-enviar span{color:#ffcc00}
+  #msg{display:none;margin-top:14px;background:#e6f7ea;border:2px solid #0a3d1a;color:#0a3d1a;padding:16px;border-radius:14px;text-align:center;font-weight:800;line-height:1.5;animation:subir .5s ease}
+  #msg .emoji{font-size:30px;display:block;margin-bottom:5px;animation:pulsar 1s infinite}
+  .suporte{background:linear-gradient(135deg,#0a3d1a,#0f6b2d);border-radius:16px;padding:20px;color:#fff;text-align:center;margin-bottom:14px;box-shadow:0 6px 18px rgba(10,61,26,.25);border:2px solid #ffcc00}
+  .suporte .icone{font-size:34px;display:block;margin-bottom:8px;animation:pulsar 2s infinite}
+  .suporte h3{font-size:16px;color:#ffcc00}
+  .suporte p{font-size:12px;color:#d8e8d8;margin:6px 0 14px;line-height:1.5}
+  .btn-bot{display:block;text-decoration:none;padding:14px;background:#ffcc00;color:#0a3d1a;font-weight:900;font-size:15px;border-radius:12px}
+  .btn-wa-suporte{display:block;text-decoration:none;padding:13px;background:#25D366;color:#fff;font-weight:800;font-size:14px;border-radius:12px;margin-top:10px}
+  .social{background:#fff;border-radius:16px;padding:20px;text-align:center;box-shadow:0 3px 12px rgba(0,0,0,.06)}
+  .social .insta-icon{width:52px;height:52px;background:linear-gradient(135deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 10px;color:#fff}
+  .social h3{font-size:15px}
+  .social h3 span{color:#d62976}
+  .social p{font-size:12px;color:#888;margin:6px 0 14px;line-height:1.5}
+  .btn-insta{display:block;text-decoration:none;padding:14px;background:#fff;color:#d62976;border:2px solid #f0c0d0;font-weight:900;font-size:14px;border-radius:12px}
+  .btn-maps{display:block;text-decoration:none;padding:13px;background:#0a3d1a;color:#fff;font-weight:800;font-size:14px;border-radius:12px;margin-top:10px}
+  .rodape{text-align:center;margin:16px 0;font-size:11px;color:#999}
+  .confete{position:fixed;top:-20px;font-size:22px;pointer-events:none;z-index:999;animation:confete 2.5s ease forwards}
+  .horarios-box{text-align:left;background:#fff;border-radius:10px;padding:12px;font-size:13px;line-height:1.9;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="topo">
+  <div class="escudo">🦅</div>
+  <h1>VILAR <span>NOVO</span> FC</h1>
+  <p>Projeto Vilar Novo • Belford Roxo - RJ</p>
+  <div class="badge">⚽ SUB 9 AO SUB 17 • VEM PRO NOSSO TIME!</div>
+</div>
+<div class="container">
+  <div class="card" style="text-align:center;border:2px solid #ffcc00;background:#fffbe6">
+    <h2 style="justify-content:center">💛 PROJETO SOCIAL - 100% GRATUITO!</h2>
+    <p style="font-size:13px;color:#555;margin:8px 0 4px;line-height:1.5">Você não paga nada pra jogar no Vilar Novo FC!<br>É só se cadastrar e vir treinar.</p>
+    <div class="horarios-box">
+      <b>⏰ Treinos - Terça e Quinta:</b><br>
+      ⚽ <b>Sub 9 e Sub 11:</b> 17:00 às 18:00<br>
+      ⚽ <b>Sub 13:</b> 18:00 às 19:00<br>
+      ⚽ <b>Sub 15 e Sub 17:</b> 19:00 às 20:00
+    </div>
+  </div>
+  <div class="card" style="text-align:center;border:2px solid #0a3d1a">
+    <h2 style="justify-content:center">📍 Onde é o treino?</h2>
+    <p style="font-size:13px;color:#555;margin:8px 0;line-height:1.5"><b>Campo do Japonês</b><br>Vilar Novo, Belford Roxo - RJ<br>CEP 26116-570</p>
+    <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Campo+do+Japonês+Vilar+Novo+Belford+Roxo+RJ" target="_blank">📍 ABRIR NO GOOGLE MAPS</a>
+    <p style="font-size:11px;color:#888;margin-top:10px;line-height:1.6">🚌 Ônibus: 450I, 451I, 7017, TZ01 e 472B<br>🚉 Trem: Ramal Belford Roxo<br>Paradas: Av. Marcovaldi, 5 e Estrada Belford Roxo, 620</p>
+  </div>
+  <div class="progresso">
+    <div class="progresso-top"><span>Seu cadastro</span><span id="pct">0% completo</span></div>
+    <div class="barra"><div class="barra-fill" id="barraFill"></div></div>
+  </div>
+  <div class="tipo" id="tipoAluno">
+    <button type="button" data-valor="Quero entrar pro time" class="ativo">Quero entrar</button>
+    <button type="button" data-valor="Já faço parte do time">Já faço parte</button>
+  </div>
+  <form id="formCadastro">
+    <div class="card">
+      <h2><span class="num">1</span> Seus dados</h2>
+      <p class="desc">Pra gente saber quem é você e falar com seu responsável.</p>
+      <label>Nome completo do aluno</label>
+      <input type="text" id="nome" placeholder="Ex: João Silva" required>
+      <label>Idade</label>
+      <input type="number" id="idade" placeholder="Ex: 13" min="5" max="18" required>
+      <label>Telefone do aluno</label>
+      <input type="tel" id="telAluno" placeholder="(21) 99999-9999" required>
+      <label>Telefone do responsável</label>
+      <input type="tel" id="telResp" placeholder="(21) 99999-9999 - mãe / pai" required>
+    </div>
+    <div class="card">
+      <h2><span class="num">2</span> Qual é o seu Sub?</h2>
+      <p class="desc">Escolhe a categoria que você joga ou quer jogar.</p>
+      <div class="opcoes" id="subs">
+        <button type="button" data-valor="Sub 9">Sub 9</button>
+        <button type="button" data-valor="Sub 11">Sub 11</button>
+        <button type="button" data-valor="Sub 13">Sub 13</button>
+        <button type="button" data-valor="Sub 15">Sub 15</button>
+        <button type="button" data-valor="Sub 17">Sub 17</button>
+      </div>
+      <button type="button" class="btn-duvida" id="btnNaoSei">Não sei qual é o meu Sub → Falar com a coordenação 💬</button>
+    </div>
+    <div class="card">
+      <h2><span class="num">3</span> Uniforme e saúde</h2>
+      <p class="desc">Pra já deixar seu uniforme certinho e cuidar de você no treino.</p>
+      <label>Tamanho do uniforme</label>
+      <div class="opcoes tam" id="tamanhos">
+        <button type="button" data-valor="P">P</button>
+        <button type="button" data-valor="M">M</button>
+        <button type="button" data-valor="G">G</button>
+        <button type="button" data-valor="GG">GG</button>
+      </div>
+      <label>Observação médica / alergia <span style="font-weight:normal;color:#888">(opcional)</span></label>
+      <input type="text" id="obs" placeholder="Ex: Tem asma, alergia a...">
+    </div>
+    <button class="btn-enviar" type="submit">ENVIAR CADASTRO <span>✅</span></button>
+    <div id="msg"><span class="emoji">🎉🦅⚽</span>Bem-vindo ao Vilar Novo FC!<br>Seu cadastro foi enviado com sucesso!</div>
+  </form>
+  <div class="suporte" style="margin-top:16px">
+    <span class="icone">🤖</span>
+    <h3>Precisa de ajuda? Fala com o VN-Soccer Bot!</h3>
+    <p>Tira suas dúvidas sobre Sub, horários, local do treino e muito mais. Ele responde na hora!</p>
+    <a class="btn-bot" href="vn-soccer.html">🤖 ABRIR O VN-SOCCER BOT</a>
+    <a class="btn-wa-suporte" href="https://wa.me/5521983812244?text=Oi!%20Vim%20pelo%20site%20e%20preciso%20de%20ajuda%20no%20Vilar%20Novo%20FC" target="_blank">💬 FALAR DIRETO COM A COORDENAÇÃO - (21) 98381-2244</a>
+  </div>
+  <div class="social">
+    <div class="insta-icon">📸</div>
+    <h3>Siga a gente no Instagram <span>@projetovilarnovo</span></h3>
+    <p>Veja jogos, gols, campeonatos, bastidores e novidades do Vilar Novo FC.</p>
+    <a class="btn-insta" href="https://instagram.com/projetovilarnovo" target="_blank">📸 SEGUIR @projetovilarnovo</a>
+  </div>
+  <div class="rodape">Vilar Novo FC • Projeto Vilar Novo • Feito com 💛💚</div>
+</div>
+<script>
+  // 👇 SEU LINK DO EXCEL JÁ CONECTADO!
+  const URL_PLANILHA = "https://script.google.com/macros/s/AKfycbzy2WtRXgqb9Cw-XnKSle78Vc6ErudQ027IOJmwaWekA52-z783OT3K6mB9Ws30xBsD/exec";
+
+  let tipoAluno="Quero entrar pro time"; let subEscolhido=""; let tamanhoEscolhido="";
+  function atualizarProgresso(){let total=0,preenchido=0;["nome","idade","telAluno","telResp"].forEach(id=>{total++; if(document.getElementById(id).value.trim()!=="") preenchido++;}); total+=2; if(subEscolhido) preenchido++; if(tamanhoEscolhido) preenchido++; const pct=Math.round((preenchido/total)*100); document.getElementById("barraFill").style.width=pct+"%"; document.getElementById("pct").textContent=pct+"% completo";}
+  document.querySelectorAll("input").forEach(inp=>inp.addEventListener("input",atualizarProgresso));
+  document.querySelectorAll("#tipoAluno button").forEach(btn=>{btn.onclick=()=>{document.querySelectorAll("#tipoAluno button").forEach(b=>b.classList.remove("ativo"));btn.classList.add("ativo");tipoAluno=btn.dataset.valor;}});
+  document.querySelectorAll("#subs button").forEach(btn=>{btn.onclick=()=>{document.querySelectorAll("#subs button").forEach(b=>b.classList.remove("ativo"));btn.classList.add("ativo");subEscolhido=btn.dataset.valor;atualizarProgresso();}});
+  document.querySelectorAll("#tamanhos button").forEach(btn=>{btn.onclick=()=>{document.querySelectorAll("#tamanhos button").forEach(b=>b.classList.remove("ativo"));btn.classList.add("ativo");tamanhoEscolhido=btn.dataset.valor;atualizarProgresso();}});
+  document.getElementById("btnNaoSei").onclick=()=>{window.open("https://wa.me/5521983812244?text=Oi!%20Não%20sei%20qual%20é%20o%20meu%20Sub%20no%20Vilar%20Novo%20FC,%20pode%20me%20ajudar?","_blank");};
+  function soltarConfete(){const emojis=["⚽","🦅","💛","💚","🎉"]; for(let i=0;i<30;i++){const span=document.createElement("div");span.className="confete";span.textContent=emojis[Math.floor(Math.random()*emojis.length)];span.style.left=Math.random()*100+"vw";span.style.animationDelay=(Math.random()*0.5)+"s";document.body.appendChild(span);setTimeout(()=>span.remove(),3000);}}
+  document.getElementById("formCadastro").addEventListener("submit",function(e){
+    e.preventDefault();
+    if(!subEscolhido){alert("Escolhe o seu Sub!");return;}
+    if(!tamanhoEscolhido){alert("Escolhe o tamanho do uniforme!");return;}
+    const dados={tipo:tipoAluno,nome:document.getElementById("nome").value,idade:document.getElementById("idade").value,telAluno:document.getElementById("telAluno").value,telResp:document.getElementById("telResp").value,sub:subEscolhido,tamanho:tamanhoEscolhido,obs:document.getElementById("obs").value,data:new Date().toLocaleString("pt-BR")};
+    const btn=document.querySelector(".btn-enviar");
+    btn.textContent="ENVIANDO... ⏳"; btn.disabled=true;
+    fetch(URL_PLANILHA,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/json"},body:JSON.stringify(dados)})
+    .then(()=>{
+      document.getElementById("msg").style.display="block";
+      soltarConfete();
+      document.getElementById("msg").scrollIntoView({behavior:"smooth"});
+      document.getElementById("formCadastro").reset();
+      subEscolhido=""; tamanhoEscolhido="";
+      document.querySelectorAll(".opcoes button").forEach(b=>b.classList.remove("ativo"));
+      atualizarProgresso();
+      btn.innerHTML='ENVIAR CADASTRO <span>✅</span>'; btn.disabled=false;
+    })
+    .catch(()=>{
+      alert("Deu erro ao enviar, tenta de novo ou chama no WhatsApp (21) 98381-2244");
+      btn.innerHTML='ENVIAR CADASTRO <span>✅</span>'; btn.disabled=false;
+    });
+  });
+</script>
+</body>
+</html>
