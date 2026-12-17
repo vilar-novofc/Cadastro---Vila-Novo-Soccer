@@ -51,10 +51,7 @@
   <div class="topo-inner">
     <button class="btn-voltar" onclick="window.location.href='index.html'">←</button>
     <div class="bot-avatar">🤖</div>
-    <div class="topo-info">
-      <h1>VN-Soccer <span>Bot</span></h1>
-      <p><span class="online"></span> Online agora • Vilar Novo FC</p>
-    </div>
+    <div class="topo-info"><h1>VN-Soccer <span>Bot</span></h1><p><span class="online"></span> Online agora • Vilar Novo FC</p></div>
     <a class="btn-insta-top" href="https://instagram.com/projetovilarnovo" target="_blank">📸 Seguir</a>
   </div>
 </div>
@@ -84,7 +81,7 @@
     const div=document.createElement("div"); div.className="msg "+quem;
     div.innerHTML=texto+`<span class="hora">${horaAgora()}</span>`;
     if(comBotoes && quem==="bot"){
-      div.innerHTML+=`<div class="botoes-chat"><a class="btn-wa" href="https://wa.me/5521983812244?text=Oi!%20Vim%20pelo%20VN-Soccer%20Bot%20e%20preciso%20de%20ajuda" target="_blank">💬 Falar com a coordenação - (21) 98381-2244</a><a class="btn-insta" href="https://instagram.com/projetovilarnovo" target="_blank">📸 Seguir no Instagram</a><a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Campo+do+Japonês+Vilar+Novo+Belford+Roxo+RJ" target="_blank">📍 Abrir localização no Maps</a><a class="btn-voltar-chat" href="cadastro-soccer.html">← Voltar pro cadastro</a></div>`;
+      div.innerHTML+=`<div class="botoes-chat"><a class="btn-wa" href="https://wa.me/5521983812244?text=Oi!%20Vim%20pelo%20VN-Soccer%20Bot%20e%20preciso%20de%20ajuda" target="_blank">💬 Falar com a coordenação - (21) 98381-2244</a><a class="btn-insta" href="https://instagram.com/projetovilarnovo" target="_blank">📸 Seguir no Instagram</a><a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=Campo+do+Japonês+Vilar+Novo+Belford+Roxo+RJ" target="_blank">📍 Abrir localização no Maps</a><a class="btn-voltar-chat" href="index.html">← Voltar pro cadastro</a></div>`;
     }
     chat.appendChild(div); window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
   }
@@ -102,11 +99,19 @@
       else if(p.includes("onde")||p.includes("local")||p.includes("endereço")||p.includes("endereco")||p.includes("campo")||p.includes("japones")||p.includes("japonês")||p.includes("treino")){
         resposta=`📍 **Local do treino:**\n\n**Campo do Japonês**\nVilar Novo, Belford Roxo - RJ\nCEP 26116-570\n\n🚌 **Como chegar:**\n• Ônibus: 450I, 451I, 7017, TZ01 e 472B\n• Trem: Ramal Belford Roxo\n• Paradas: Av. Marcovaldi, 5 e Estrada Belford Roxo, 620\n\nClica no botão aqui embaixo que abre o mapa na hora! 👇`;
       }
-      else if(p.includes("sub")||p.includes("categoria")||p.includes("idade")||p.includes("qual meu")){
-        resposta=`⚽ **Sobre o seu Sub:**\n\nA gente tem do **Sub 9 ao Sub 17**!\n\n• Sub 9: 8 e 9 anos\n• Sub 11: 10 e 11 anos\n• Sub 13: 12 e 13 anos\n• Sub 15: 14 e 15 anos\n• Sub 17: 16 e 17 anos\n\nSe você ainda tá na dúvida, fala com a coordenação aqui embaixo que ela te coloca no Sub certinho! 👇`;
+      else if(p.includes("sub")||p.includes("categoria")||p.includes("idade")||p.includes("qual meu")||p.includes("nasceu")||p.includes("nascimento")||p.includes("201")||p.includes("2009")||p.includes("2010")){
+        // Se o usuário digitar só o ano, calcula na hora
+        let anoMatch = p.match(/(2009|2010|2011|2012|2013|2014|2015|2016|2017|2018|2019)/);
+        if(anoMatch){
+          let ano = parseInt(anoMatch[0]); let sub="";
+          if(ano>=2017) sub="Sub 9"; else if(ano>=2015) sub="Sub 11"; else if(ano>=2013) sub="Sub 13"; else if(ano>=2011) sub="Sub 15"; else sub="Sub 17";
+          resposta=`⚽ **Você é ${sub}!**\n\nPorque você nasceu em **${ano}**!\n\n• Sub 9: 2017, 2018, 2019\n• Sub 11: 2015, 2016\n• Sub 13: 2013, 2014\n• Sub 15: 2011, 2012\n• Sub 17: 2009, 2010\n\nNo cadastro é só colocar sua data de nascimento que ele já calcula sozinho!`;
+        } else {
+          resposta=`⚽ **Sobre o seu Sub - É pelo ano que você nasceu:**\n\n• **Sub 9:** Nasceu em 2017, 2018 ou 2019\n• **Sub 11:** Nasceu em 2015 ou 2016\n• **Sub 13:** Nasceu em 2013 ou 2014\n• **Sub 15:** Nasceu em 2011 ou 2012\n• **Sub 17:** Nasceu em 2009 ou 2010\n\nMe fala o ano que você nasceu que eu te digo seu Sub! Ex: "Nasci em 2014"\n\nOu vai direto no cadastro que ele calcula sozinho! 👇`;
+        }
       }
       else if(p.includes("cadastro")||p.includes("entrar")||p.includes("inscrever")||p.includes("participar")||p.includes("fazer parte")){
-        resposta=`📝 **Como entrar pro time:**\n\nÉ facinho e **GRATUITO**!\n\n1. Volta pra tela de cadastro\n2. Preenche nome, idade, telefone seu e do responsável\n3. Escolhe seu Sub e tamanho do uniforme\n4. Pronto! Você já tá no Vilar Novo!\n\nQuer voltar pra tela de cadastro agora?`;
+        resposta=`📝 **Como entrar pro time:**\n\nÉ facinho e **GRATUITO**!\n\n1. Volta pra tela de cadastro\n2. Preenche nome, data de nascimento, telefone seu e do responsável\n3. O Sub já aparece sozinho!\n4. Escolhe o tamanho do uniforme\n5. Pronto! Você já tá no Vilar Novo!\n\nQuer voltar pra tela de cadastro agora?`;
       }
       else if(p.includes("uniforme")||p.includes("camisa")||p.includes("tamanho")||p.includes("roupa")){
         resposta=`👕 **Uniforme:**\n\nNo cadastro você já escolhe o tamanho: **P, M, G ou GG**.\n\nAssim a coordenação já sabe quantos pedir de cada tamanho e você não fica sem uniforme!\n\nSe você cresceu e precisa trocar o tamanho, fala com a coordenação aqui embaixo.`;
