@@ -58,6 +58,7 @@
   .rodape{text-align:center;margin:16px 0;font-size:11px;color:#999}
   .confete{position:fixed;top:-20px;font-size:22px;pointer-events:none;z-index:999;animation:confete 2.5s ease forwards}
   .horarios-box{text-align:left;background:#fff;border-radius:10px;padding:12px;font-size:13px;line-height:1.9;margin-top:10px}
+  #subAuto{display:none;margin-top:10px;padding:12px;border-radius:11px;font-weight:800;text-align:center;font-size:14px}
 </style>
 </head>
 <body>
@@ -98,8 +99,9 @@
       <p class="desc">Pra gente saber quem é você e falar com seu responsável.</p>
       <label>Nome completo do aluno</label>
       <input type="text" id="nome" placeholder="Ex: João Silva" required>
-      <label>Idade</label>
-      <input type="number" id="idade" placeholder="Ex: 13" min="5" max="18" required>
+      <label>Data de Nascimento</label>
+      <input type="date" id="nascimento" min="2009-01-01" max="2019-12-31" required>
+      <div id="subAuto"></div>
       <label>Telefone do aluno</label>
       <input type="tel" id="telAluno" placeholder="(21) 99999-9999" required>
       <label>Telefone do responsável</label>
@@ -107,7 +109,7 @@
     </div>
     <div class="card">
       <h2><span class="num">2</span> Qual é o seu Sub?</h2>
-      <p class="desc">Escolhe a categoria que você joga ou quer jogar.</p>
+      <p class="desc">Calculado automaticamente pela sua data de nascimento. Não precisa escolher!</p>
       <div class="opcoes" id="subs">
         <button type="button" data-valor="Sub 9">Sub 9</button>
         <button type="button" data-valor="Sub 11">Sub 11</button>
@@ -149,22 +151,53 @@
   <div class="rodape">Vilar Novo FC • Projeto Vilar Novo • Feito com 💛💚</div>
 </div>
 <script>
-  // 👇 SEU LINK DO EXCEL JÁ CONECTADO!
   const URL_PLANILHA = "https://script.google.com/macros/s/AKfycbzy2WtRXgqb9Cw-XnKSle78Vc6ErudQ027IOJmwaWekA52-z783OT3K6mB9Ws30xBsD/exec";
-
   let tipoAluno="Quero entrar pro time"; let subEscolhido=""; let tamanhoEscolhido="";
-  function atualizarProgresso(){let total=0,preenchido=0;["nome","idade","telAluno","telResp"].forEach(id=>{total++; if(document.getElementById(id).value.trim()!=="") preenchido++;}); total+=2; if(subEscolhido) preenchido++; if(tamanhoEscolhido) preenchido++; const pct=Math.round((preenchido/total)*100); document.getElementById("barraFill").style.width=pct+"%"; document.getElementById("pct").textContent=pct+"% completo";}
+
+  function calcularSubPeloAno(ano){
+    if(ano>=2017 && ano<=2019) return "Sub 9";
+    if(ano>=2015 && ano<=2016) return "Sub 11";
+    if(ano>=2013 && ano<=2014) return "Sub 13";
+    if(ano>=2011 && ano<=2012) return "Sub 15";
+    if(ano>=2009 && ano<=2010) return "Sub 17";
+    return "";
+  }
+  function calcularIdade(dataNasc){
+    const hoje=new Date(); const nasc=new Date(dataNasc+"T00:00:00");
+    let idade=hoje.getFullYear()-nasc.getFullYear();
+    if(hoje.getMonth()<nasc.getMonth() || (hoje.getMonth()===nasc.getMonth() && hoje.getDate()<nasc.getDate())) idade--;
+    return idade;
+  }
+  function atualizarProgresso(){let total=0,preenchido=0;["nome","nascimento","telAluno","telResp"].forEach(id=>{total++; if(document.getElementById(id).value.trim()!=="") preenchido++;}); total+=2; if(subEscolhido) preenchido++; if(tamanhoEscolhido) preenchido++; const pct=Math.round((preenchido/total)*100); document.getElementById("barraFill").style.width=pct+"%"; document.getElementById("pct").textContent=pct+"% completo";}
   document.querySelectorAll("input").forEach(inp=>inp.addEventListener("input",atualizarProgresso));
   document.querySelectorAll("#tipoAluno button").forEach(btn=>{btn.onclick=()=>{document.querySelectorAll("#tipoAluno button").forEach(b=>b.classList.remove("ativo"));btn.classList.add("ativo");tipoAluno=btn.dataset.valor;}});
-  document.querySelectorAll("#subs button").forEach(btn=>{btn.onclick=()=>{document.querySelectorAll("#subs button").forEach(b=>b.classList.remove("ativo"));btn.classList.add("ativo");subEscolhido=btn.dataset.valor;atualizarProgresso();}});
+  // Sub não é clicável manualmente - só via nascimento. Clique só mostra aviso
+  document.querySelectorAll("#subs button").forEach(btn=>{btn.onclick=()=>{alert("Coloca sua data de nascimento que o Sub aparece sozinho! ⚽");}});
   document.querySelectorAll("#tamanhos button").forEach(btn=>{btn.onclick=()=>{document.querySelectorAll("#tamanhos button").forEach(b=>b.classList.remove("ativo"));btn.classList.add("ativo");tamanhoEscolhido=btn.dataset.valor;atualizarProgresso();}});
+  document.getElementById("nascimento").addEventListener("change",function(){
+    const valor=this.value; if(!valor) return;
+    const ano=new Date(valor+"T00:00:00").getFullYear();
+    const sub=calcularSubPeloAno(ano);
+    const div=document.getElementById("subAuto");
+    if(!sub){
+      div.style.display="block"; div.style.background="#ffe6e6"; div.style.border="2px solid red"; div.style.color="#a00";
+      div.textContent="⚠️ Ano fora das categorias (2009 a 2019). Fala com a coordenação!";
+      subEscolhido=""; document.querySelectorAll("#subs button").forEach(b=>b.classList.remove("ativo")); return;
+    }
+    subEscolhido=sub;
+    div.style.display="block"; div.style.background="#e6f7ea"; div.style.border="2px solid #0a3d1a"; div.style.color="#0a3d1a";
+    div.textContent="✅ Você é "+sub+" - Nascido em "+ano;
+    document.querySelectorAll("#subs button").forEach(b=>{b.classList.remove("ativo"); if(b.dataset.valor===sub) b.classList.add("ativo");});
+    atualizarProgresso();
+  });
   document.getElementById("btnNaoSei").onclick=()=>{window.open("https://wa.me/5521983812244?text=Oi!%20Não%20sei%20qual%20é%20o%20meu%20Sub%20no%20Vilar%20Novo%20FC,%20pode%20me%20ajudar?","_blank");};
   function soltarConfete(){const emojis=["⚽","🦅","💛","💚","🎉"]; for(let i=0;i<30;i++){const span=document.createElement("div");span.className="confete";span.textContent=emojis[Math.floor(Math.random()*emojis.length)];span.style.left=Math.random()*100+"vw";span.style.animationDelay=(Math.random()*0.5)+"s";document.body.appendChild(span);setTimeout(()=>span.remove(),3000);}}
   document.getElementById("formCadastro").addEventListener("submit",function(e){
     e.preventDefault();
-    if(!subEscolhido){alert("Escolhe o seu Sub!");return;}
+    if(!subEscolhido){alert("Coloca sua data de nascimento pra calcular seu Sub!");return;}
     if(!tamanhoEscolhido){alert("Escolhe o tamanho do uniforme!");return;}
-    const dados={tipo:tipoAluno,nome:document.getElementById("nome").value,idade:document.getElementById("idade").value,telAluno:document.getElementById("telAluno").value,telResp:document.getElementById("telResp").value,sub:subEscolhido,tamanho:tamanhoEscolhido,obs:document.getElementById("obs").value,data:new Date().toLocaleString("pt-BR")};
+    const nascVal=document.getElementById("nascimento").value;
+    const dados={tipo:tipoAluno,nome:document.getElementById("nome").value,nascimento:nascVal,anoNascimento:new Date(nascVal+"T00:00:00").getFullYear(),idade:calcularIdade(nascVal),telAluno:document.getElementById("telAluno").value,telResp:document.getElementById("telResp").value,sub:subEscolhido,tamanho:tamanhoEscolhido,obs:document.getElementById("obs").value,data:new Date().toLocaleString("pt-BR")};
     const btn=document.querySelector(".btn-enviar");
     btn.textContent="ENVIANDO... ⏳"; btn.disabled=true;
     fetch(URL_PLANILHA,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/json"},body:JSON.stringify(dados)})
@@ -174,6 +207,7 @@
       document.getElementById("msg").scrollIntoView({behavior:"smooth"});
       document.getElementById("formCadastro").reset();
       subEscolhido=""; tamanhoEscolhido="";
+      document.getElementById("subAuto").style.display="none";
       document.querySelectorAll(".opcoes button").forEach(b=>b.classList.remove("ativo"));
       atualizarProgresso();
       btn.innerHTML='ENVIAR CADASTRO <span>✅</span>'; btn.disabled=false;
